@@ -21,7 +21,7 @@
 
 | 目录 | 内容 |
 |---|---|
-| design-document | 第七版清晰版 PDF、可重新编译的 LaTeX 原稿与配图 |
+| design-document | 系统分析与设计说明书、LaTeX 源文件和配图 |
 | app | 网页前端、已构建页面、Python 后台、建库脚本、测试与部署配置 |
 | miniapp/course | 手机预约与网页确认的联网课程版 |
 | miniapp/patient | 支持档案绑定、家属代办和就诊资料的患者端 |
