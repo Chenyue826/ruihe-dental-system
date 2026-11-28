@@ -1,0 +1,10 @@
+<view class="page guest-home">
+  <view class="guest-brand">
+    <image src="/assets/icons/tooth-active.png" mode="aspectFit"/>
+    <text>瑞禾口腔</text>
+  </view>
+  <image class="guest-clinic-photo" src="/assets/clinic-room.webp" mode="aspectFill"/>
+  <view class="notice section">课程演示 · 全部使用虚构资料</view>
+  <button class="primary guest-primary" bindtap="book">模拟预约</button>
+  <button class="secondary" bindtap="visits">示例记录与账单</button>
+</view>

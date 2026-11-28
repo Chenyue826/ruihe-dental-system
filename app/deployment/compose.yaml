@@ -1,0 +1,59 @@
+name: adc-coursework
+services:
+  adc:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+    - /tmp
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    environment:
+      ADC_DATABASE: /data/adc.sqlite
+      ADC_ENV: development
+      ADC_SECURE: '1'
+      ADC_SEED_DEMO: '1'
+      ADC_DEMO_PASSWORD: ${ADC_DEMO_PASSWORD:?Run configure.py first}
+      ADC_AUTO_BACKUP_WORKER: '1'
+    volumes:
+    - adc_data:/data
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health',
+        timeout=3)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging: &id001
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  gateway:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+    - 80:80
+    - 443:443
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Run configure.py first}
+    volumes:
+    - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    - caddy_data:/data
+    - caddy_config:/config
+    depends_on:
+      adc:
+        condition: service_healthy
+    logging: *id001
+volumes:
+  adc_data: null
+  caddy_data: null
+  caddy_config: null

@@ -1,0 +1,25 @@
+﻿ADC牙科门诊管理系统：独立公网部署
+
+此方案用于自有Linux服务器（推荐Ubuntu 24.04）和Docker Compose；不是PythonAnywhere一键脚本。
+如果使用平台托管，应确认支持FastAPI/ASGI与持久化磁盘，启动模块为 adc_app.app:app。
+不能直接上传到静态网页托管；免费平台若没有持久化磁盘，SQLite数据可能在重启时丢失。
+
+1. 自行准备服务器、域名，并安装Docker Engine及Compose插件。
+2. 上传并解压本包。将域名A记录指向服务器，开放TCP 80和443；不要开放应用端口8080。
+3. 进入deployment目录，执行：
+   python3 configure.py --domain 你的域名
+   docker compose up -d --build
+4. 用 docker compose ps 查看健康状态，docker compose logs --tail=100 查看启动错误。
+5. 通过 https://你的域名 访问。Caddy会申请HTTPS证书，域名解析和端口必须先配置好。
+
+账号与数据：
+账号名与本机相同，初始密码读取 deployment/.env 中的 ADC_DEMO_PASSWORD。
+.env是私密配置，不要公开上传，不要提交代码仓库；配置脚本不会覆盖已有文件。
+线上首次启动建立独立合成演示库，和本机data无关。本机默认密码被公网安全模式禁止。
+首次建库后修改.env不会改变已创建账号密码，应在系统中改密或由管理员重置。
+数据保存在命名卷中，重启与重新构建容器不会清空；不要执行 docker compose down -v。
+上线后测试：登录→核心业务→备份下载→重启→核对记录仍在，并从另一网络访问网址。
+ADC默认启用自动备份，也请定期把备份下载到服务器之外。
+
+本方案没有替你购买资源或发布网站。镜像构建、HTTPS签发及异网访问尚需在你的服务器上验证。
+若希望从个人电脑临时分享网址，电脑必须保持开机联网，不能当作持续在线的云部署。

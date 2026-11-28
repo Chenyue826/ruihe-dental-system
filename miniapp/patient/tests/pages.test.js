@@ -1,0 +1,35 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
+const {createRequire}=require('module');
+let storage={'adc-local-demo':true},lastNavigation='',modals=[];
+global.wx={getStorageSync:k=>storage[k],setStorageSync:(k,v)=>storage[k]=JSON.parse(JSON.stringify(v)),removeStorageSync:k=>delete storage[k],showToast(){},showModal:o=>{modals.push(o);},navigateTo:o=>lastNavigation=o.url,switchTab:o=>lastNavigation=o.url};
+function page(name,q){let def;const filename=path.resolve(__dirname,'../pages/'+name+'/index.js');vm.runInNewContext(fs.readFileSync(filename,'utf8'),{Page:p=>def=p,require:createRequire(filename),wx:global.wx,Date,Math,Number,String,Array});const p={...def,data:JSON.parse(JSON.stringify(def.data)),setData(d){Object.assign(this.data,d);}};if(p.onLoad)p.onLoad(q||{});if(p.onShow)p.onShow();return p;}
+const app=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../app.json'),'utf8'));
+for(const name of app.pages){const p=page(name.split('/')[1]);const markup=fs.readFileSync(path.resolve(__dirname,'../'+name+'.wxml'),'utf8');for(const m of markup.matchAll(/(?:bind|catch)(?:tap|input|change)=\x22([^\x22]+)\x22/g))assert.equal(typeof p[m[1]],'function',name+' missing handler '+m[1]);}
+const home=page('home');assert.ok(home.data.followup);home.openFollowup();assert.equal(lastNavigation,'/pages/booking/index');
+const booking=page('booking');assert.equal(booking.data.followupId,'f1');booking.next();assert.match(booking.data.error,/选择时间/);booking.slot({currentTarget:{dataset:{time:'09:00'}}});booking.next();assert.equal(booking.data.step,1);booking.submit();assert.match(lastNavigation,/type=appointment/);const aid=lastNavigation.split('id=')[1];
+const detail=page('detail',{type:'appointment',id:aid});assert.equal(detail.data.item.status,'待门店确认');detail.help();assert.match(lastNavigation,/reschedule/);
+const help=page('help',{type:'reschedule',appointmentId:aid});help.body({detail:{value:'下午可以吗'}});help.submit();assert.equal(help.data.saved,true);assert.equal(help.data.history.length,1);const detailAgain=page('detail',{type:'appointment',id:aid});assert.equal(detailAgain.data.item.state,'PENDING');
+const family=page('patients');family.select({currentTarget:{dataset:{id:'p2'}}});booking.onShow();assert.equal(booking.data.followupId,'');assert.equal(booking.data.time,'');assert.equal(booking.data.patient.id,'p2');
+const blocked=page('detail',{type:'appointment',id:aid});assert.equal(blocked.data.item,null);assert.match(blocked.data.error,/不属于/);
+const visits=page('visits');assert.equal(visits.data.appointments.length,0);assert.equal(visits.data.records.length,0);assert.equal(visits.data.bills.length,0);
+const messages=page('messages');assert.equal(messages.data.messages.length,0);
+delete storage['adc-local-demo'];
+const guestBooking=page('booking');
+assert.equal(guestBooking.data.realMode,true);
+wx.reLaunch=options=>{lastNavigation=options.url;};
+wx.request=()=>{throw Error('Local demo login must never reach the server');};
+guestBooking.fillDemo();
+assert.equal(guestBooking.data.username,'demo');
+assert.equal(guestBooking.data.password,'123456');
+guestBooking.login();
+assert.equal(storage['adc-local-demo'],true);
+assert.equal(storage['adc-portal-session'],undefined);
+assert.equal(lastNavigation,'/pages/home/index');
+guestBooking.onShow();
+assert.equal(guestBooking.data.realMode,false);
+assert.ok(guestBooking.data.slots.length);
+page('mine').exitDemo();
+guestBooking.onShow();
+assert.equal(storage['adc-local-demo'],undefined);
+assert.equal(guestBooking.data.realMode,true);
+console.log('PASS: page bindings and patient journey, followup booking, pending status, reschedule request, patient-switch reset, record/fee/message isolation');

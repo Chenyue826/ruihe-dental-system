@@ -1,0 +1,71 @@
+.guest-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e4ebf3;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+.guest-brand image {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+}
+
+.guest-home button.guest-primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 20px;
+  min-height: 54px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.guest-services {
+  display: flex;
+  margin-top: 14px;
+  padding: 10px 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eff4fa;
+}
+
+.guest-home .guest-service {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #233548;
+}
+
+.guest-service + .guest-service { border-left: 1px solid #d8e1ec; }
+.guest-service image {
+  display: block;
+  width: 23px;
+  height: 23px;
+  margin: 0 auto 7px;
+}
+
+.guest-first-visit {
+  display: flex;
+  align-items: stretch;
+  margin-top: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1f5fb;
+}
+
+.guest-first-content { flex: 1; min-width: 0; padding: 16px; }
+.guest-first-title { margin-bottom: 6px; }
+.guest-home .guest-bind { display: block; margin-top: 0; padding-left: 0; text-align: left; }
+.guest-clinic-photo { width: 39%; height: auto; align-self: stretch; }
+
+.home-counts { display: flex; flex-wrap: wrap; gap: 6px 16px; }

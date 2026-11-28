@@ -1,0 +1,20 @@
+<view class="page visit-page">
+  <view class="visit-header"><view class="title visit-heading">示例记录与账单</view><button wx:if="{{signedIn}}" class="link" bindtap="onShow">刷新</button></view>
+  <view wx:if="{{!signedIn}}" class="section"><button class="primary" bindtap="book">登录演示账号</button></view>
+  <view wx:elif="{{liveLoading}}" class="visit-empty">正在读取示例资料…</view>
+  <view wx:elif="{{liveError}}" class="error">{{liveError}}<button class="link" bindtap="book">返回预约</button></view>
+  <block wx:elif="{{live}}">
+    <view class="visit-tabs">
+      <button class="visit-tab {{filter==='records'?'visit-tab-active':''}}" data-filter="records" bindtap="filter">示例记录</button>
+      <button class="visit-tab {{filter==='bills'?'visit-tab-active':''}}" data-filter="bills" bindtap="filter">示例账单</button>
+    </view>
+    <block wx:if="{{filter==='records'}}">
+      <view wx:for="{{live.records}}" wx:key="id" class="request-item"><view class="item-title">{{item.summary}}</view><view class="item-meta">{{item.arrived_at}} · {{item.clinic_name}}</view><view class="body-copy">{{item.instructions}}</view></view>
+      <view wx:if="{{!live.records.length}}" class="visit-empty">暂无示例记录</view>
+    </block>
+    <block wx:else>
+      <view wx:for="{{live.bills}}" wx:key="id" class="request-item"><view class="item-title">{{item.invoice_no}}</view><view class="item-meta">{{item.clinic_name}}</view><view>示例金额 ¥{{item.totalText}}</view><view>示例未收 ¥{{item.balanceText}}</view></view>
+      <view wx:if="{{!live.bills.length}}" class="visit-empty">暂无示例账单</view>
+    </block>
+  </block>
+</view>

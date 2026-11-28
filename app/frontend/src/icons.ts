@@ -1,0 +1,27 @@
+export const icons: Record<string,string> = {
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="m3 3 18 18M10.6 5.1 12 5c6.5 0 10 7 10 7a19 19 0 0 1-2.6 3.5M6.1 6.1A20 20 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1.1"/>',
+
+ home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-8h6v8"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 4h2"/>',
+ people:'<circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v1"/>',
+ tooth:'<path d="M7 3C2 3 3 10 5 13c1 2 0 7 3 8 2 0 1-6 4-6s2 6 4 6c3-1 2-6 3-8 2-3 3-10-2-10-2 0-3 1-5 1S9 3 7 3Z"/><path d="M9 7c1-1 3-1 5 0"/>',
+ bill:'<path d="M5 3h14v18l-3-2-4 2-4-2-3 2Z"/><path d="M8 8h8m-8 4h8m-8 4h4"/>',
+ settings:'<path d="M4 7h16M4 17h16"/><rect x="7" y="4" width="4" height="6" rx="1"/><rect x="14" y="14" width="4" height="6" rx="1"/>',
+ chart:'<path d="M4 3v17h17M8 15v-4m5 4V6m5 9V9"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+ building:'<path d="M5 21V4h14v17M3 21h18M9 7h1m4 0h1m-6 4h1m4 0h1M10 21v-6h4v6"/>',
+ arrow:'<path d="M5 12h14m-5-5 5 5-5 5"/>',
+ back:'<path d="m14 5-7 7 7 7"/>',
+ next:'<path d="m10 5 7 7-7 7"/>',
+ check:'<path d="m5 12 4 4L19 6"/>',
+ circlecheck:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ alert:'<path d="M10.4 4.2 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.6 4.2a1.9 1.9 0 0 0-3.2 0Z"/><path d="M12 9v5m0 3h.01"/>',
+ close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ print:'<path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6Z"/><path d="M17 11h1"/>',
+ edit:'<path d="m14 5 5 5M4 20l4-1L20 7a2 2 0 0 0-4-4L4 15Z"/>',
+ file:'<path d="M13 3H5v18h14V9Z"/><path d="M13 3v6h6M8 13h8m-8 4h6"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>'
+};

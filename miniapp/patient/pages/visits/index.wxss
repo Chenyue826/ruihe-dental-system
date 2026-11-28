@@ -1,0 +1,87 @@
+.visit-page {
+  padding: 18px 20px calc(32px + env(safe-area-inset-bottom));
+}
+
+.visit-header,
+.visit-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.visit-patient {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.visit-heading { margin-bottom: 6px; }
+
+.visit-page .visit-refresh {
+  width: auto;
+  min-width: 52px;
+  font-size: 14px;
+}
+
+.visit-tabs {
+  display: flex;
+  margin: 16px 0 24px;
+  border-bottom: 1px solid #d8e1ec;
+}
+
+.visit-page .visit-tab {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  padding: 10px 3px 9px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: #526579;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.visit-page .visit-tab-active {
+  color: #205992;
+  border-bottom-color: #2866a8;
+  font-weight: 650;
+}
+
+.visit-group + .visit-group {
+  margin-top: 24px;
+}
+
+.visit-section-title { margin-bottom: 10px; }
+
+.visit-page .visit-action {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 0;
+  text-align: left;
+  line-height: 22px;
+}
+
+.visit-record-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #d8e1ec;
+}
+
+.visit-note {
+  margin-top: 10px;
+}
+
+.visit-amounts {
+  margin-top: 12px;
+}
+
+.visit-amount {
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e9f1;
+}
+
+.visit-empty {
+  padding: 16px 0;
+  color: #526579;
+}

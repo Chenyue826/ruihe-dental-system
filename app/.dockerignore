@@ -1,0 +1,12 @@
+**/.venv*
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/data
+**/.env*
+**/artifacts
+**/tests
+**/.git
+output
+.work
+tmp

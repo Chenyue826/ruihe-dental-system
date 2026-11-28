@@ -1,0 +1,53 @@
+/* ADC clinical work surfaces: extend the selected layout and existing blue palette. */
+:root { --ink:#263746; --muted:#596c7c; --line:#d1dce6; }
+body,input,select,textarea,button { font-family:var(--ui-font); }
+body { color:var(--ink); }
+h1,h2,h3 { color:#20364b; font-weight:600; }
+.page-heading .subtitle,.panel-header p,.data-note,.sync-note { color:var(--muted); }
+.sidebar { background:#fff; border-right:1px solid var(--line); }
+.nav-item { border-radius:6px; min-height:40px; }
+.nav-item:hover { background:#f0f5fa; color:#234f7e; }
+.nav-item.active { background:#e6effa; color:#174e87; font-weight:600; }
+.sidebar-caption { color:#5d7183; letter-spacing:.04em; }
+.panel { border-color:var(--line); border-radius:7px; }
+.panel-header { border-bottom-color:var(--line); }
+.toolbar { gap:12px; flex-wrap:wrap; }
+.toolbar input,.toolbar select,.list-filters input,.list-filters select,
+.page-heading select { min-height:36px; border:1px solid #b8c9d8; border-radius:5px; padding:6px 10px; background:#fff; color:var(--ink); font:inherit; }
+.toolbar input[type=date] { font-variant-numeric:tabular-nums; }
+.field input,.field select,.field textarea { border-color:#b8c9d8; color:var(--ink); }
+.field label { color:#3f5568; font-weight:550; }
+.btn { border-color:#bfccd8; border-radius:5px; font-weight:550; }
+.btn:hover:not(:disabled) { border-color:#2866a8; background:#edf4fb; color:#174e87; }
+.btn.primary { background:#2866a8; border-color:#2866a8; color:#fff; }
+.btn.primary:hover:not(:disabled) { background:#1d5088; border-color:#1d5088; color:#fff; }
+:where(button,a,input,select,textarea):focus-visible { outline:3px solid #2866a8; outline-offset:2px; }
+.patient-search:focus-within { border-color:#2866a8; box-shadow:0 0 0 2px #dceafb; }
+table th { color:#405970; background:#edf3f9; font-weight:600; }
+table td { color:var(--ink); border-bottom-color:#e4ebf1; }
+table tbody tr:hover { background:#f3f7fc; }
+.table-wrap th,.scroll-table th { position:sticky; top:0; z-index:2; }
+.numeric,.amount,.day-strip strong,.report-metric strong { font-variant-numeric:tabular-nums; }
+.patient-cell strong { font-weight:600; }
+.day-strip { padding-top:16px; padding-bottom:16px; }
+.day-strip strong { font-family:inherit; font-size:26px; font-weight:600; }
+.segmented { background:#edf2f7; border:1px solid #d7e1eb; padding:3px; }
+.segmented button { min-height:30px; padding:5px 12px; color:#52687d; }
+.segmented button.active { background:#fff; color:#174e87; box-shadow:0 1px 3px #20364b18; font-weight:600; }
+.calendar-head { background:#f5f8fb; }
+.calendar-head strong { font-size:14px; color:#263f56; }
+.calendar-head small { color:#536c81; }
+.calendar-column .appointment-block { border-radius:5px; border-left-width:4px; }
+.calendar-column .appointment-block:hover { filter:brightness(.97); box-shadow:0 2px 6px #23354820; }
+.calendar-column .appointment-block:focus-visible { z-index:8; outline-offset:0; }
+.calendar-column .closed-slot { color:#71818b; background:#eef1f3c9; }
+.dialog { border-color:#bccbd8; box-shadow:0 18px 64px #152f492b; }
+.dialog-head,.dialog-foot { background:#f7f9fc; }
+.form-error,.inline-error { border-left:4px solid #a64b43; }
+@media(max-width:760px) { .toolbar{gap:8px}.toolbar input,.toolbar select,.btn{min-height:38px}.sidebar.mobileOpen{background:#fff} }
+@media print { table th{position:static}.panel{box-shadow:none} }
+
+/* Ruihe wordmark: keep the full Chinese name readable in the existing header. */
+.brand-mark { display:inline-flex; align-items:center; justify-content:center; }
+.brand-mark svg { width:25px; height:25px; color:#fff; }
+.brand strong { font-family:var(--ui-font); font-size:19px; letter-spacing:0; white-space:nowrap; }

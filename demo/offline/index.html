@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="瑞禾口腔课程项目。无需账号即可试用患者端预约、就诊和费用功能，查看微信小程序与员工工作台实机截图。">
+  <title>瑞禾口腔 · 课程演示</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">瑞禾口腔 <span>课程项目</span></a>
+    <nav aria-label="页面导航"><a href="#try">功能体验</a><a href="#screens">实机截图</a></nav>
+  </header>
+  <main id="top">
+    <header class="intro">
+      <p class="eyebrow">系统分析与设计 · 课程作业</p>
+      <h1>瑞禾口腔门诊管理系统</h1>
+      <p>了解患者如何预约和查阅就诊信息，以及前台如何协调医生、门店和牙椅。</p>
+      <a class="primary" href="#try">开始体验</a>
+    </header>
+
+    <section id="try" aria-labelledby="try-title">
+      <div class="section-heading">
+        <div><h2 id="try-title">患者端功能体验</h2><p>可直接操作。这里使用虚构资料，演示预约仅保存在当前浏览器。</p></div>
+        <button class="secondary" id="reset" type="button">重置演示</button>
+      </div>
+      <div class="workspace">
+        <form id="booking" class="panel">
+          <h3>申请预约</h3>
+          <div class="fields">
+            <label>就诊人<select id="patient" required></select></label>
+            <label>门店<select id="store" required><option value="1">门店一（演示）</option><option value="2">门店二（演示）</option></select></label>
+            <label>就诊需求<select id="need" required></select></label>
+            <label>就诊日期<input id="day" type="date" required></label>
+          </div>
+          <label>可选时段<select id="time" required></select></label>
+          <p id="slot-info" class="muted">选择时段后显示对应医生、牙椅和预计时长。</p>
+          <button class="primary" type="submit">提交演示预约</button>
+          <p id="status" role="status" tabindex="-1"></p>
+        </form>
+
+        <div class="panel">
+          <h3>预约与就诊</h3>
+          <div class="switcher" aria-label="查看就诊资料">
+            <button type="button" data-view="appointments" aria-pressed="true">我的预约</button>
+            <button type="button" data-view="records" aria-pressed="false">就诊记录</button>
+            <button type="button" data-view="bills" aria-pressed="false">费用账单</button>
+          </div>
+          <div id="entries" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens" aria-labelledby="screens-title">
+      <div class="section-heading"><div><h2 id="screens-title">项目运行截图</h2><p>微信小程序 0.4.0 的模拟器截图和员工后台截图。展开分组后可点开原图。</p></div></div>
+      <details open>
+        <summary>微信小程序 · 首页与入口</summary>
+        <div class="gallery" data-gallery="entry"></div>
+      </details>
+      <details>
+        <summary>微信小程序 · 预约、就诊与费用</summary>
+        <div class="gallery" data-gallery="visits"></div>
+      </details>
+      <details>
+        <summary>微信小程序 · 家庭与门诊服务</summary>
+        <div class="gallery" data-gallery="services"></div>
+      </details>
+      <details>
+        <summary>微信小程序 · 本机演示专用页面</summary>
+        <div class="gallery" data-gallery="local"></div>
+      </details>
+      <details>
+        <summary>网页后台 · 前台、排班与医生工作台</summary>
+        <div class="gallery desktop" data-gallery="staff"></div>
+      </details>
+    </section>
+    <footer>本项目为课程作业。页面中的患者、预约和诊疗资料均为演示示例。</footer>
+  </main>
+</body>
+</html>

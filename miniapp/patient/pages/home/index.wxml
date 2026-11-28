@@ -1,0 +1,38 @@
+<view wx:if="{{authRequired}}" class="page guest-home">
+  <view class="guest-brand">
+    <image src="/assets/icons/tooth-active.png" mode="aspectFit" />
+    <text>瑞禾口腔</text>
+  </view>
+
+    <button class="primary guest-primary" bindtap="liveBook">预约看牙<text aria-hidden="true">›</text></button>
+  <view class="guest-services">
+    <button class="guest-service" bindtap="stores">
+      <image src="/assets/icons/home.png" mode="aspectFit" />
+      附近门店
+    </button>
+    <button class="guest-service" bindtap="liveBook">
+      <image src="/assets/icons/calendar.png" mode="aspectFit" />
+      我的预约
+    </button>
+    <button class="guest-service" bindtap="liveVisits">
+      <image src="/assets/icons/tooth.png" mode="aspectFit" />
+      就诊记录
+    </button>
+  </view>
+
+  <view class="guest-first-visit">
+    <view class="guest-first-content">
+      <view class="item-title guest-first-title">初次使用</view>
+      <button class="link guest-bind" bindtap="openBinding">关联档案 <text aria-hidden="true">›</text></button>
+    </view>
+    <image class="guest-clinic-photo" src="/assets/clinic-room.webp" mode="aspectFill" />
+  </view>
+</view>
+<block wx:else><view wx:if="{{online}}" class="page"><view class="row"><view><view class="title">{{livePatient.name||'我的门诊'}}</view><view class="muted">{{livePatient.patient_no}}</view></view><button class="link" bindtap="liveRefresh" disabled="{{liveLoading}}">刷新</button></view><view wx:if="{{liveLoading}}" class="muted">正在读取门诊信息…</view><view wx:if="{{liveError}}" class="error">{{liveError}}</view><block wx:if="{{live}}"><view class="task"><view class="heading">预约与复诊</view><view class="home-counts"><view>待确认申请 <text class="strong">{{live.pending_requests}}</text></view><view>近期预约 <text class="strong">{{live.upcoming_appointments}}</text></view><view>待复诊 <text class="strong">{{live.followups.length}}</text></view></view><view class="actions"><button class="primary" bindtap="liveBook">预约管理</button></view></view><view class="row" bindtap="messages"><text>门诊消息</text><text>查看 ›</text></view><view class="row" bindtap="liveVisits"><text>我的就诊</text><text aria-hidden="true">›</text></view><view class="row" bindtap="stores"><text>附近门店</text><text>查看 ›</text></view><view class="row" bindtap="patients"><text>切换家庭就诊人</text><text>查看 ›</text></view></block></view><block wx:else><view class="context"><text>就诊人 <text class="strong">{{patient.name}}</text></text><button class="link" bindtap="patients">切换</button></view><view class="page">
+<view class="notice">课程演示 · 预约仅保存在本机</view>
+<view wx:if="{{hasAppointment}}" class="task"><view class="item-title">{{appointment.day}} {{appointment.time}}</view><view class="status-label">{{appointment.status}}</view><view class="muted">{{appointment.doctor}} · 门店{{appointment.storeId===1?'一':'二'}}</view><view class="actions"><button class="primary" bindtap="openAppointment">查看预约与到院指引</button></view></view>
+<view wx:elif="{{hasFollowup}}" class="task"><view class="heading">复诊待安排</view><view>{{followup.doctor}}建议{{followup.due}}前复诊</view><view class="muted">门店{{followup.storeId===1?'一':'二'}} · 原医生接诊</view><view class="actions"><button class="primary" bindtap="openFollowup">选择复诊时间</button></view><button class="link" bindtap="cross">申请跨店协助</button></view>
+<view wx:else><view class="title">安排一次口腔就诊</view><view class="muted">按就诊需求选时间，或联系门店协助。</view><view class="actions"><button class="primary" bindtap="book">预约看牙</button></view></view>
+<block wx:if="{{hasRecord}}"><view class="heading">我的就诊进度</view><view class="row"><view>{{record.date}} · 已完成本次就诊<view class="muted">医嘱已发布</view></view><button class="link" bindtap="openRecord">查看</button></view><view wx:if="{{hasFollowup}}" class="row"><view>下一次复诊<view class="muted">待选择时间</view></view></view></block>
+<view class="actions section"><button bindtap="book">预约看牙</button><button bindtap="stores">附近门店</button></view><view class="heading">消息与联系</view><view class="row"><text>就诊消息 {{unread?'（'+unread+'条未读）':''}}</text><button class="link" bindtap="messages">查看</button></view><view class="row"><view>联系门店<view class="muted">手动选店或定位查看附近门店</view></view><button class="link" bindtap="stores">查看门店</button></view></view>
+</block></block>

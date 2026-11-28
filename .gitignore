@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+cloud.env
+*.pem
+*.key
+*.sqlite*
+*.db
+*.log
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv*/
+node_modules/
+app/data/
+project.private.config.json

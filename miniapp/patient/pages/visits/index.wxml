@@ -1,0 +1,80 @@
+<view wx:if="{{authRequired}}" class="page"><view class="title">登录后查看就诊信息</view><view class="actions section"><button class="primary" bindtap="liveBook">患者登录</button></view></view><block wx:else><view wx:if="{{online}}" class="page visit-page">
+  <view class="visit-header">
+    <view class="visit-patient">
+      <view class="title visit-heading">{{livePatient.name||'我的就诊'}}</view>
+      <view wx:if="{{livePatient.patient_no}}" class="item-meta">档案号 {{livePatient.patient_no}}</view>
+    </view>
+    <button class="link visit-refresh" bindtap="liveRefresh" disabled="{{liveLoading}}">刷新</button>
+  </view>
+  <view wx:if="{{liveLoading}}" class="visit-empty">正在读取门诊记录…</view>
+  <view wx:if="{{liveError}}" class="error">{{liveError}}</view>
+  <button wx:if="{{liveError}}" bindtap="liveBook">重新连接门诊</button>
+
+  <block wx:if="{{live}}">
+    <view class="visit-tabs">
+      <button class="visit-tab {{filter==='upcoming'?'visit-tab-active':''}}" aria-pressed="{{filter==='upcoming'}}" data-filter="upcoming" bindtap="filter">预约与复诊</button>
+      <button class="visit-tab {{filter==='records'?'visit-tab-active':''}}" aria-pressed="{{filter==='records'}}" data-filter="records" bindtap="filter">诊疗记录</button>
+      <button class="visit-tab {{filter==='bills'?'visit-tab-active':''}}" aria-pressed="{{filter==='bills'}}" data-filter="bills" bindtap="filter">费用</button>
+    </view>
+
+    <block wx:if="{{filter==='upcoming'}}">
+      <view class="visit-group">
+        <view class="item-title visit-section-title">已安排预约</view>
+        <view wx:if="{{!live.appointments.length}}" class="visit-empty">暂无预约</view>
+        <view wx:for="{{live.appointments}}" wx:key="id" class="reading-card">
+          <view class="item-title">{{item.starts_at}}</view>
+          <view class="status-label" wx:if="{{item.status}}">{{item.status}}</view>
+          <view class="visit-note label">{{item.clinic_name}} · {{item.doctor}}</view>
+          <view wx:if="{{item.address}}" class="item-meta">{{item.address}}</view>
+          <text wx:if="{{item.need}}" class="visit-note body-copy">{{item.need}}</text>
+        </view>
+        <button class="link visit-action" bindtap="liveBook">预约管理</button>
+      </view>
+      <view class="visit-group">
+        <view class="item-title visit-section-title">复诊提醒</view>
+        <view wx:if="{{!live.followups.length}}" class="visit-empty">暂无复诊提醒</view>
+        <view wx:for="{{live.followups}}" wx:key="id" class="reading-card">
+          <view class="item-title">{{item.title}}</view>
+          <view>建议在 {{item.due_date}} 前复诊</view>
+          <view class="item-meta">{{item.clinic_name}} · {{item.doctor}}</view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:if="{{filter==='records'}}">
+      <view wx:if="{{!live.records.length}}" class="visit-empty">暂无医生已发布的记录。</view>
+      <view wx:for="{{live.records}}" wx:key="id" class="reading-card">
+        <view class="item-title">医嘱与后续安排</view>
+        <text class="body-copy visit-note" selectable="true">{{item.instructions || '本次暂无医生发布的后续安排。'}}</text>
+        <view class="visit-record-footer">
+          <view class="label">本次就诊摘要</view>
+          <text class="body-copy visit-note" selectable="true">{{item.summary}}</text>
+          <view class="item-meta">就诊于 {{item.arrived_at}}</view>
+          <view class="item-meta">{{item.clinic_name}} · {{item.doctor}}</view>
+        </view>
+        <button class="link visit-action" data-id="{{item.id}}" bindtap="liveFiles">查看医生发布的附件</button>
+        <view class="item-meta">发布于 {{item.published_at}} · 第{{item.revision}}版</view>
+      </view>
+    </block>
+
+    <block wx:if="{{filter==='bills'}}">
+      <view wx:if="{{!live.bills.length}}" class="visit-empty">暂无正式账单。</view>
+      <view wx:for="{{live.bills}}" wx:key="id" class="reading-card">
+        <view class="item-title">待付 ¥{{item.balanceText}}</view>
+        <view class="item-meta">{{item.clinic_name}} · {{item.issued_at}}</view>
+        <view class="visit-amounts">
+          <view class="visit-pair visit-amount">应付<text>¥{{item.totalText}}</text></view>
+          <view class="visit-pair visit-amount">已核收净额<text>¥{{item.paidText}}</text></view>
+        </view>
+        <button class="link visit-action" bindtap="liveBill" data-id="{{item.id}}">查看项目与收付明细</button>
+        <view class="item-meta">账单号 {{item.invoice_no}}</view>
+      </view>
+      
+    </block>
+  </block>
+</view>
+<block wx:else><view class="context"><text>{{patient.name}}</text><button class="link" bindtap="patients">切换</button></view><view class="page"><view class="notice">独立演示记录 · 非真实患者数据</view><view class="title">我的就诊</view><view class="filters"><button class="{{filter==='upcoming'?'selected':''}}" data-filter="upcoming" bindtap="filter">预约与复诊</button><button class="{{filter==='records'?'selected':''}}" data-filter="records" bindtap="filter">诊疗记录</button><button class="{{filter==='bills'?'selected':''}}" data-filter="bills" bindtap="filter">费用</button></view>
+<block wx:if="{{filter==='upcoming'}}"><view class="heading">预约记录</view><view wx:if="{{!appointments.length}}" class="empty">暂无预约，可从底部“预约”开始。</view><view wx:for="{{appointments}}" wx:key="id" class="row" data-id="{{item.id}}" data-type="appointment" bindtap="detail"><view>{{item.day}} {{item.time}}<view class="muted">{{item.doctor}} · 门店{{item.storeId===1?'一':'二'}}</view></view><text class="tag">{{item.status}} ›</text></view><view class="heading">复诊任务</view><view wx:if="{{!followups.length}}" class="empty">暂无待安排任务。</view><view wx:for="{{followups}}" wx:key="id" class="row"><view>安排复诊<view class="muted">{{item.due}}前 · {{item.doctor}}</view></view><button class="link" data-id="{{item.id}}" bindtap="followup">安排</button></view></block>
+<block wx:if="{{filter==='records'}}"><view class="empty" wx:if="{{!records.length}}">暂无已发布记录。</view><view wx:for="{{records}}" wx:key="id" class="row" data-type="record" data-id="{{item.id}}" bindtap="detail"><view>{{item.date}} · {{item.summary}}<view class="muted">{{item.doctor}} · 门店{{item.storeId===1?'一':'二'}}</view></view><text>查看 ›</text></view></block>
+<block wx:if="{{filter==='bills'}}"><view class="empty" wx:if="{{!bills.length}}">暂无费用记录。</view><view wx:for="{{bills}}" wx:key="id" class="row" data-type="bill" data-id="{{item.id}}" bindtap="detail"><view>{{item.title}}<view class="muted">门店{{item.storeId===1?'一':'二'}}</view></view><view>¥{{item.totalText}}<view class="muted">已付 ¥{{item.paidText}}</view></view></view></block></view>
+</block></block>

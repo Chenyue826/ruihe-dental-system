@@ -1,0 +1,19 @@
+<view class="page stores-page">
+  <view class="row store-header"><view class="title">附近门店</view><button class="link" bindtap="loadRemote" disabled="{{storeLoading}}">刷新</button></view><view wx:if="{{storeError}}" class="error">{{storeError}}</view>
+  <view class="actions"><button class="primary" bindtap="locate" loading="{{locating}}" disabled="{{locating}}">定位排序</button></view>
+  <view wx:if="{{locationState}}" class="section muted {{locationError ? 'error' : ''}}" role="status">{{locationState}}</view>
+  <button wx:if="{{locationError}}" class="link" bindtap="settings">检查微信位置授权</button>
+  <input class="search" placeholder="搜索门店名称或地址" value="{{query}}" bindinput="search" aria-label="搜索门店名称或地址" />
+  <view wx:for="{{stores}}" wx:key="id" class="store-card">
+    <view class="row store-card-header"><text class="item-title">{{item.name}}</text><text wx:if="{{selectedId === item.id}}" class="status-label">已选择</text></view>
+    <view class="store-address">{{item.address || '地址待更新'}}</view>
+    <view class="item-meta">{{item.hours || '营业时间待更新'}}</view>
+    <view class="muted" wx:if="{{item.distanceLabel}}">直线距离 {{item.distanceLabel}}</view>
+    <view class="actions">
+      <button bindtap="choose" data-id="{{item.id}}">选择门店</button>
+      <button bindtap="navigate" data-id="{{item.id}}" disabled="{{!item.canNavigate}}">地图导航</button>
+      <button bindtap="phone" data-id="{{item.id}}" disabled="{{!item.phone}}">电话</button>
+    </view>
+  </view>
+  <view wx:if="{{!stores.length}}" class="empty">{{query?'未找到匹配的门店':'暂无门店'}}</view>
+</view>

@@ -1,0 +1,6 @@
+<view class="page">
+  <view class="title">我的</view>
+  <view class="notice section">瑞禾口腔是课程演示项目。示例就诊人与账单均为虚构。预约仅用于课堂练习，会同步至课程演示工作台。</view>
+  <button wx:if="{{signedIn}}" class="primary" bindtap="logout">退出演示账号</button>
+  <button wx:else class="primary" bindtap="book">登录演示账号</button>
+</view>

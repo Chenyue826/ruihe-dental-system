@@ -1,0 +1,11 @@
+{
+  "rid": 1,
+  "appointment": 9,
+  "clinic": "门店一",
+  "preferred": "2026-11-27 09:00:00",
+  "actual": "2026-11-27 09:00:00",
+  "project": "常规检查演示",
+  "statusBefore": "待前台确认",
+  "statusAfter": "前台已确认",
+  "chair": 1
+}

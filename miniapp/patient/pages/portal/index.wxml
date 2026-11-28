@@ -1,0 +1,53 @@
+<view class="page portal-page">
+<view wx:if="{{!patient}}" class="portal-auth">
+  <view class="portal-brand">
+    <image src="/assets/icons/tooth-active.png" mode="aspectFit" />
+    <text>瑞禾口腔</text>
+  </view>
+  <view class="portal-tabs">
+    <button class="portal-tab {{authMode==='password'?'portal-tab-active':''}}" aria-pressed="{{authMode==='password'}}" data-mode="password" bindtap="mode" disabled="{{busy}}">账号登录</button>
+    <button class="portal-tab {{authMode==='code'?'portal-tab-active':''}}" aria-pressed="{{authMode==='code'}}" data-mode="code" bindtap="mode" disabled="{{busy}}">关联档案</button>
+  </view>
+  <view wx:if="{{error}}" class="error section" role="alert">{{error}}</view>
+  <block wx:if="{{authMode==='password'}}">
+    <view class="field">患者账号<input class="select" value="{{username}}" maxlength="40" bindinput="username" aria-label="患者账号" placeholder="请输入患者账号"/></view>
+    <view class="field">密码<input class="select" value="{{password}}" maxlength="128" password="{{!showPassword}}" bindinput="password" aria-label="患者密码" placeholder="请输入密码"/></view>
+    <button class="link portal-show" bindtap="togglePassword">{{showPassword?'隐藏密码':'显示密码'}}</button>
+    <button class="primary" disabled="{{busy}}" loading="{{busy}}" bindtap="login">登录</button>
+    <button class="portal-demo" bindtap="fillDemo" disabled="{{busy}}">演示账号 demo · 密码 123456</button>
+    <view class="portal-help">
+      <text class="muted">忘记密码？</text>
+      <button class="link" data-mode="code" bindtap="mode" disabled="{{busy}}">关联档案</button>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="notice">请到前台获取关联码，10 分钟内有效。</view>
+    <button class="primary" loading="{{busy}}" disabled="{{busy}}" bindtap="scanConnectionCode">扫前台二维码</button>
+    <view class="portal-secondary">
+      <view class="heading">关联码</view>
+      <input class="select connection-code" value="{{code}}" maxlength="150" password="{{!showCode}}" bindinput="code" aria-label="患者关联码" placeholder="粘贴前台提供的关联码"/>
+      <view class="actions">
+        <button class="link" disabled="{{busy}}" bindtap="pasteConnectionCode">粘贴关联码</button>
+        <button class="link" wx:if="{{code}}" disabled="{{busy}}" bindtap="toggleCode">{{showCode?'隐藏':'显示'}}关联码</button>
+      </view>
+      <button class="wide" disabled="{{busy||!code}}" bindtap="connect">确认关联</button>
+    </view>
+  </block>
+</view>
+<block wx:else><view class="title">预约看牙</view><view wx:if="{{error}}" class="error section" role="alert">{{error}}</view><view class="row portal-identity">
+  <view><view class="label">{{patient.name}}</view><view class="item-meta">档案号 {{patient.patient_no}}</view></view>
+  <button wx:if="{{requests.length||appointments.length||changes.length}}" class="link" bindtap="showRequests">查看进度</button>
+</view><view wx:if="{{canManageAccount}}" class="section"><view class="heading">{{account?'重新设置患者账号':'设置患者账号'}}</view><view class="muted">保存后，其他设备需重新登录。</view><view class="field">账号<input class="select" value="{{username}}" maxlength="40" bindinput="username" placeholder="4–40位字母、数字、下划线等"/></view><view class="field">密码<input class="select" value="{{password}}" maxlength="128" password="{{!showPassword}}" bindinput="password" placeholder="至少12位"/></view><view class="field">再次填写密码<input class="select" value="{{confirmPassword}}" maxlength="128" password="{{!showPassword}}" bindinput="confirmPassword"/></view><button class="link" bindtap="togglePassword">{{showPassword?'隐藏密码':'显示密码'}}</button><button class="primary" disabled="{{busy}}" loading="{{busy}}" bindtap="saveAccount">保存账号与密码</button></view><view wx:elif="{{account}}" class="muted section">患者账号 {{account.username}}</view><view class="notice section">请在门诊确认后按预约时间到店。</view>
+<view wx:if="{{clinics.length}}"><view class="heading">选择门店与时间</view><view class="field">门店<picker range="{{clinicNames}}" value="{{clinicIndex}}" bindchange="clinic"><view class="select">{{clinicNames[clinicIndex]}}</view></picker></view><view class="portal-date-grid"><view class="field">期望日期<picker mode="date" value="{{date}}" start="{{start}}" end="{{end}}" bindchange="date"><view class="select">{{date}}</view></picker></view><view class="field">预计预约时长<picker range="{{durationNames}}" value="{{durationIndex}}" bindchange="duration"><view class="select">{{durationNames[durationIndex]}}</view></picker></view></view><view class="row"><view class="heading">可申请时段</view><button class="link" bindtap="loadSlots" disabled="{{slotLoading||busy}}">刷新号源</button></view><view wx:if="{{slotLoading}}" class="muted">正在查询排班…</view><view wx:if="{{slotError}}" class="error">{{slotError}}</view><view class="filters"><picker range="{{doctorNames}}" value="{{doctorIndex}}" bindchange="doctor"><view class="select">{{doctorNames[doctorIndex]}} ▾</view></picker><picker range="{{periodNames}}" value="{{periodIndex}}" bindchange="period"><view class="select">{{periodNames[periodIndex]}} ▾</view></picker></view><view class="slot-grid"><button wx:for="{{visibleSlots}}" wx:key="index" class="slot {{slotIndex===item.index?'chosen':''}}" data-index="{{item.index}}" bindtap="selectSlot" disabled="{{busy}}"><text class="slot-time">{{item.timeText}}</text><text class="slot-doctor">{{item.doctor}}</text></button></view><view wx:if="{{!slotLoading&&!slots.length}}" class="notice">暂无可选时段，可填写期望时间。</view><view class="field">期望时间<picker mode="time" value="{{time}}" bindchange="time"><view class="select">{{time}}</view></picker></view><view class="field">就诊需求<input class="select" value="{{need}}" bindinput="need" maxlength="500" placeholder="简要说明需求"/></view><button class="primary portal-submit" loading="{{busy}}" disabled="{{busy}}" bindtap="submit">提交申请</button></view><view wx:else class="notice section">暂无已关联门店，请联系前台核对档案。</view>
+<view id="booking-progress" class="row section"><view class="heading">我的申请</view><button class="link" disabled="{{busy}}" bindtap="refresh">刷新</button></view><view wx:for="{{requests}}" wx:key="id" class="request-item">
+  <view class="item-title">{{item.confirmed_at||item.preferred_at}}</view>
+  <view class="status-label">{{item.stateText}}{{item.bookingText?' · '+item.bookingText:''}}</view>
+  <view class="label request-place">{{item.clinic_name}}</view>
+  <view wx:if="{{item.confirmed_at && item.preferred_at !== item.confirmed_at}}" class="item-meta">原申请时间 {{item.preferred_at}}</view>
+  <text wx:if="{{item.need}}" class="body-copy request-copy">{{item.need}}</text>
+  <view wx:if="{{item.note}}" class="reading-note"><view class="label">门诊回复</view><text class="body-copy">{{item.note}}</text></view>
+  <button wx:if="{{item.state==='PENDING'}}" class="link request-action" data-id="{{item.id}}" bindtap="cancel" disabled="{{busy}}">撤回申请</button>
+</view><view wx:if="{{!requests.length}}" class="muted">暂无申请</view><view class="heading section">变更预约</view><view wx:for="{{appointments}}" wx:key="id" class="request-item"><view class="item-title">{{item.starts_at}}</view><view class="item-meta">{{item.clinic_name}} · {{item.doctor}}</view><view class="actions"><button class="link" data-id="{{item.id}}" data-kind="CANCEL" bindtap="selectChange" disabled="{{busy}}">申请取消</button><button class="link" data-id="{{item.id}}" data-kind="RESCHEDULE" bindtap="selectChange" disabled="{{busy}}">申请改约</button></view></view>
+<view wx:if="{{changeId}}" class="section"><view class="heading">{{changeKind==='CANCEL'?'申请取消':'申请改约'}}</view><view class="notice">{{changeKind==='CANCEL'?'门诊处理前保留原预约，退款请联系门诊。':'门诊确认新时间前，原预约仍有效。'}}</view><view wx:if="{{changeKind==='RESCHEDULE'}}"><picker mode="date" value="{{date}}" start="{{start}}" end="{{end}}" bindchange="date"><view class="select">期望日期 {{date}}</view></picker><picker mode="time" value="{{time}}" bindchange="time"><view class="select">期望时间 {{time}}</view></picker></view><textarea class="select" value="{{changeReason}}" bindinput="changeReason" maxlength="500" placeholder="填写申请原因"/><view class="actions"><button bindtap="closeChange" disabled="{{busy}}">返回</button><button class="primary" bindtap="submitChange" disabled="{{busy}}" loading="{{busy}}">提交变更申请</button></view></view>
+<view class="heading section">变更处理记录</view><view wx:if="{{!changes.length}}" class="muted">暂无变更申请。</view><view wx:for="{{changes}}" wx:key="id" class="request-item"><view class="item-title">申请{{item.kindText}}</view><view class="status-label">{{item.stateText}}</view><view class="item-meta">{{item.clinic_name}} · 原时间 {{item.original_at}}</view><view wx:if="{{item.preferred_at}}">期望 {{item.preferred_at}}</view><view>{{item.reason}}</view><view wx:if="{{item.reply}}">门诊回复：{{item.reply}}</view><view wx:if="{{item.replacement_at}}">改约后 {{item.replacement_at}}</view><button wx:if="{{item.state==='PENDING'}}" class="link" data-id="{{item.id}}" bindtap="withdrawChange" disabled="{{busy}}">撤回变更申请</button></view>
+<button class="link section" disabled="{{busy}}" bindtap="logout">退出患者账号</button></block></view>

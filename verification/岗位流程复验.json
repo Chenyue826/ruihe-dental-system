@@ -1,0 +1,321 @@
+{
+  "环境": "独立 SQLite 课程测试库",
+  "通过数": 63,
+  "明细": [
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_login_scopes_and_csrf",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_patient_persistence_and_concurrent_edit",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_appointment_conflicts_reschedule_rollback_and_arrival",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_two_receptionists_cannot_book_same_room",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_clinical_to_partial_payment_full_flow",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_allergy_unknown_blocks_confirmation_and_stale_draft",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_payment_invalid_amounts[-1]",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_payment_invalid_amounts[0]",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_payment_invalid_amounts[1.5]",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_amendment_refund_preserves_history_and_invalidates_quarter",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_group_and_store_follow_up_respect_scope",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_temporary_store_access_expires_in_existing_session",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_store_target_and_cash_handoff",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_referral_reuses_patient_only_after_receiving_store_accepts",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_cross_store_duplicate_requires_explicit_confirmation",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_cost_allocation_completeness_and_loss_policy",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_user_disable_access_change_password_and_secret_idempotency",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_legacy_upgrade_keeps_data_and_rebuilds_qualification_dictionary",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_production_initialization_and_demo_guard",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_workflows",
+      "场景": "test_backup_restore_is_consistent_and_non_destructive",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_chair_scheduling",
+      "场景": "test_separate_chairs_in_same_room_and_explicit_choice",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_chair_scheduling",
+      "场景": "test_cleanup_boundaries_and_setting_change_guard",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_chair_scheduling",
+      "场景": "test_blocks_authorization_release_and_overlap",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_chair_scheduling",
+      "场景": "test_cancel_releases_chair_and_failed_move_preserves_original",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_chair_scheduling",
+      "场景": "test_concurrent_chair_reservation_and_precheck_is_not_lock",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_chair_scheduling",
+      "场景": "test_inactive_chair_and_cross_store_doctor_schedule",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_chair_scheduling",
+      "场景": "test_database_rejects_direct_chair_collision_and_legacy_upgrade",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_followups",
+      "场景": "test_followup_completed_through_actual_subsequent_visit",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_followups",
+      "场景": "test_task_scope_booking_link_and_terminal_guard",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_followups",
+      "场景": "test_task_rejects_wrong_patient_and_unconfirmed_completion",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_family",
+      "场景": "test_family_consent_revocation_account_owner_and_isolation",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_family",
+      "场景": "test_verified_guardian_requires_adult_account_and_minor",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal_records",
+      "场景": "test_only_explicitly_published_records_reach_owner",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_patient_files",
+      "场景": "test_attachment_publication_retraction_and_patient_privacy",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_patient_services",
+      "场景": "test_public_store_scope_revision_and_visibility",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_patient_services",
+      "场景": "test_availability_matches_chair_validation_and_rechecks_on_submit",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_patient_services",
+      "场景": "test_service_reply_history_message_versions_and_isolation",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_patient_services",
+      "场景": "test_bill_details_only_owner_no_payment_evidence",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_reset_requires_new_password_revokes_sessions_and_never_logs_secret",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_reset_does_not_enable_disabled_user",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_pagination_over_old_caps_has_no_duplicates_or_missing_records",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_billing_reissue_filter_keeps_corrected_paid_invoices_out_of_paid",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_excel_export_matches_report_and_preserves_pending_values",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_excel_user_strings_cannot_be_formulas",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_automatic_backup_interval_retention_and_restore_copy",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_backup_failure_is_visible_without_deleting_previous_snapshots",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_audit_paging_and_reset_reason_search",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_reset_revokes_already_authenticated_but_not_yet_committed_request",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_incomplete_backup_files_do_not_evict_good_snapshots",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_restore_failure_returns_to_actual_running_database_and_port",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_v02",
+      "场景": "test_cancel_statistics_exclude_reschedules_clinic_cancels_future_and_unresolved",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_course_link",
+      "场景": "test_course_phone_request_reaches_web_front_desk",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tmp.pdfs.ruihe-v4.test_course_scope",
+      "场景": "test_close_shift_after_rebooking_or_cancelling_both_patients",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tmp.pdfs.ruihe-v4.test_course_scope",
+      "场景": "test_head_office_catalog_and_qualification_history",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal_accounts",
+      "场景": "test_account_login_and_single_use_verified_setup",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal_accounts",
+      "场景": "test_recovery_revokes_sessions_and_does_not_take_other_username",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal_accounts",
+      "场景": "test_failed_login_counts_commit_and_lockout",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal_changes",
+      "场景": "test_cancellation_scope_replay_and_patient_result",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal_changes",
+      "场景": "test_reschedule_conflict_preserves_original_then_succeeds",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal_changes",
+      "场景": "test_withdraw_and_reject_leave_original_unchanged",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal",
+      "场景": "test_patient_to_staff_confirmation_and_isolation",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal",
+      "场景": "test_expiry_reissue_and_cancel_decline",
+      "结果": "通过"
+    },
+    {
+      "测试组": "tests.test_portal",
+      "场景": "test_resource_conflict_rolls_back_request_confirmation",
+      "结果": "通过"
+    }
+  ]
+}

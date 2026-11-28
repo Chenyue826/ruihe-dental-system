@@ -1,0 +1,9 @@
+.store-header { margin-bottom: 10px; padding-top: 0; border-bottom: 0; }
+.store-card {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #d8e1ec;
+  border-radius: 12px;
+}
+.store-card-header { padding: 0; border-bottom: 0; }
+.store-address { margin-top: 8px; overflow-wrap: anywhere; }

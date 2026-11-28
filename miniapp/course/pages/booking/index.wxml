@@ -1,0 +1,34 @@
+<view class="page portal-page">
+  <view class="notice section">课程演示 · 预约将同步到网页前台</view>
+  <view wx:if="{{error}}" class="error section" role="alert">{{error}}</view>
+  <view wx:if="{{!patient}}" class="portal-auth">
+    <view class="portal-brand"><image src="/assets/icons/tooth-active.png" mode="aspectFit"/><text>瑞禾口腔</text></view>
+    <view class="field">演示账号<input class="select" value="{{username}}" maxlength="40" placeholder="请输入账号" bindinput="username"/></view>
+    <view class="field">密码<input class="select" value="{{password}}" maxlength="128" password="{{!showPassword}}" placeholder="请输入密码" bindinput="password"/></view>
+    <button class="link portal-show" bindtap="togglePassword">{{showPassword?'隐藏密码':'显示密码'}}</button>
+    <button class="primary" disabled="{{busy}}" loading="{{busy}}" bindtap="login">登录</button>
+    <button class="portal-demo" disabled="{{busy}}" bindtap="fillDemo">演示账号 demo · 密码 123456</button>
+  </view>
+  <block wx:else>
+    <view class="title">模拟预约</view>
+    <view class="row portal-identity"><text>演示就诊人 {{patient.name}}</text></view>
+    <view class="field">示例门店<picker range="{{clinicNames}}" value="{{clinicIndex}}" disabled="{{busy}}" bindchange="clinic"><view class="select">{{clinicNames[clinicIndex]}}</view></picker></view>
+    <view class="field">示例项目<picker range="{{projects}}" value="{{project}}" disabled="{{busy}}" bindchange="project"><view class="select">{{projects[project]}}</view></picker></view>
+    <view class="field">预约日期<picker mode="date" value="{{date}}" start="{{start}}" end="{{end}}" disabled="{{busy}}" bindchange="date"><view class="select">{{date}}</view></picker></view>
+    <view class="heading section">可选时段</view>
+    <view wx:if="{{loading}}" class="muted">正在读取时段…</view>
+    <view wx:elif="{{!slots.length}}" class="muted">当前日期暂无时段，请选其他日期。</view>
+    <view class="slot-grid">
+      <button wx:for="{{slots}}" wx:key="index" class="slot {{slotIndex===index?'chosen':''}}" data-index="{{index}}" bindtap="chooseSlot" disabled="{{busy}}"><text class="slot-time">{{item.time}}</text><text class="slot-doctor">{{item.doctor}}</text></button>
+    </view>
+    <button class="primary portal-submit" disabled="{{busy||loading||slotIndex<0}}" loading="{{busy}}" bindtap="submit">提交模拟预约</button>
+    <view class="row section"><view class="heading">申请进度</view><button class="link" disabled="{{busy}}" bindtap="refresh">刷新</button></view>
+    <view wx:if="{{!requests.length}}" class="muted">暂无申请</view>
+    <view wx:for="{{requests}}" wx:key="id" class="request-item">
+      <view class="item-title">{{item.confirmed_at||item.preferred_at}}</view>
+      <view class="status-label">{{item.status}}</view>
+      <view class="item-meta">{{item.clinic_name}} · {{item.need}}</view>
+      <button wx:if="{{item.state==='PENDING'}}" class="link request-action" data-id="{{item.id}}" disabled="{{busy}}" bindtap="cancel">撤回申请</button>
+    </view>
+  </block>
+</view>

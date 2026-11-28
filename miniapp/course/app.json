@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/booking/index",
+    "pages/visits/index",
+    "pages/mine/index"
+  ],
+  "tabBar": {
+    "color": "#526579",
+    "selectedColor": "#2866a8",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/booking/index",
+        "text": "预约",
+        "iconPath": "assets/icons/calendar.png",
+        "selectedIconPath": "assets/icons/calendar-active.png"
+      },
+      {
+        "pagePath": "pages/visits/index",
+        "text": "就诊",
+        "iconPath": "assets/icons/tooth.png",
+        "selectedIconPath": "assets/icons/tooth-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "assets/icons/people.png",
+        "selectedIconPath": "assets/icons/people-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTitleText": "瑞禾口腔 · 课程演示",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f7fb"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
