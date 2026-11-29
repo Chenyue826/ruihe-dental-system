@@ -10,7 +10,7 @@
 
 - [微信小程序 · 手机预约课程版](miniapp/course/)　下载项目后，用微信开发者工具导入 `miniapp/course`，点「预览」，用微信扫码。演示账号 `demo`，密码 `123456`。
 - [微信小程序 · 完整患者端源码](miniapp/patient/)
-- [系统分析与设计说明书（PDF）](design-document/瑞禾口腔预约与排班协同系统-第九版.pdf)
+- [系统分析与设计说明书（PDF）](design-document/瑞禾口腔预约与排班协同系统-第十版.pdf)
 - [浏览网页与手机界面](demo/gallery/瑞禾口腔界面总览.html)
 - [预约演示与岗位操作](docs/使用指南.md)
 - [接口、数据库与访问范围](docs/接口与数据.md)
