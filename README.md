@@ -10,12 +10,12 @@
 
 - [微信小程序 · 手机预约课程版](miniapp/course/)　下载项目后，用微信开发者工具导入 `miniapp/course`，点「预览」，用微信扫码。演示账号 `demo`，密码 `123456`。
 - [微信小程序 · 完整患者端源码](miniapp/patient/)
-- [系统分析与设计说明书（PDF）](design-document/瑞禾口腔预约与排班协同系统-第八版.pdf)
+- [系统分析与设计说明书（PDF）](design-document/瑞禾口腔预约与排班协同系统-第九版.pdf)
 - [浏览网页与手机界面](demo/gallery/瑞禾口腔界面总览.html)
 - [预约演示与岗位操作](docs/使用指南.md)
 - [接口、数据库与访问范围](docs/接口与数据.md)
 - [本地运行与小程序联调](docs/运行说明.md)
-- [预约联动验收记录](verification/双端预约核对.json) · [第七版系统分析复验](verification/第七版系统分析复验.json) · [第五版 81 项复验明细](verification/第五版回归与跨店联动.json)
+- [第九版回归复验（82 项）](verification/第九版回归复验.json) · [预约联动验收记录](verification/双端预约核对.json) · [第七版系统分析复验](verification/第七版系统分析复验.json) · [第五版 81 项复验明细](verification/第五版回归与跨店联动.json)
 
 用浏览器打开 [瑞禾口腔工作台](https://adc-clinic.onrender.com/)，课程账号为 `demo`，密码为 `123456`。离线查看时，下载并解压整个项目，然后用浏览器打开 `demo/offline/index.html`。GitHub 中的 HTML 链接打开的是源码。
 
