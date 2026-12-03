@@ -16,7 +16,7 @@
 - [预约流程与各岗位操作](docs/使用指南.md)
 - [接口与数据设计](docs/接口与数据.md)
 - [手机预约与前台确认的测试记录](verification/双端预约核对.json)
-- [系统功能测试结果](verification/第九版回归复验.json)
+- [系统功能测试结果](verification/系统功能测试结果.json)
 
 ## 源码与运行
 
