@@ -2,28 +2,24 @@
 
 ## 微信扫码
 
-<img src="demo/wechat-trial.png" alt="弦页课程展示微信小程序体验版二维码" width="210">
+<img src="demo/wechat-trial.png" alt="弦页课程展示小程序二维码" width="210">
 
 进入后使用账号 `demo`、密码 `123456` 登录。
 
-## 查看作业
+## 门诊工作台
 
-- [微信小程序 · 手机预约课程版](miniapp/course/)　下载项目后，用微信开发者工具导入 `miniapp/course`，点「预览」，用微信扫码。演示账号 `demo`，密码 `123456`。
-- [微信小程序 · 完整患者端源码](miniapp/patient/)
+[打开瑞禾口腔工作台](https://adc-clinic.onrender.com/)，使用同一账号登录。手机提交预约后，在网页前台选择同一家门店，打开「预约收件箱」确认申请。回到手机刷新，即可查看预约编号。
+
+## 项目资料
+
 - [系统分析与设计说明书（PDF）](design-document/瑞禾口腔.pdf)
-- [浏览网页与手机界面](demo/gallery/瑞禾口腔界面总览.html)
-- [预约演示与岗位操作](docs/使用指南.md)
-- [接口、数据库与访问范围](docs/接口与数据.md)
-- [本地运行与小程序联调](docs/运行说明.md)
-- [第九版回归复验（82 项）](verification/第九版回归复验.json) · [预约联动验收记录](verification/双端预约核对.json) · [第七版系统分析复验](verification/第七版系统分析复验.json) · [第五版 81 项复验明细](verification/第五版回归与跨店联动.json)
+- [预约流程与各岗位操作](docs/使用指南.md)
+- [接口与数据设计](docs/接口与数据.md)
+- [手机预约与前台确认的测试记录](verification/双端预约核对.json)
+- [系统功能测试结果](verification/第九版回归复验.json)
 
-用浏览器打开 [瑞禾口腔工作台](https://adc-clinic.onrender.com/)，课程账号为 `demo`，密码为 `123456`。离线查看时，下载并解压整个项目，然后用浏览器打开 `demo/offline/index.html`。GitHub 中的 HTML 链接打开的是源码。
+## 源码与运行
 
-| 目录 | 内容 |
-|---|---|
-| design-document | 系统分析与设计说明书 PDF |
-| app | 网页前端、已构建页面、Python 后台、建库脚本、测试与部署配置 |
-| miniapp/course | 手机预约与网页确认的联网课程版 |
-| miniapp/patient | 支持档案绑定、家属代办和就诊资料的患者端 |
-| demo | 可离线操作的预约演示和各岗位界面截图 |
-| verification | 使用虚构资料完成的联动与岗位测试记录 |
+[门诊工作台与服务端](app/) · [手机预约小程序](miniapp/course/) · [含档案绑定和家庭代办的患者端](miniapp/patient/) · [本地运行说明](docs/运行说明.md)
+
+下载并解压项目后，用浏览器打开 `demo/gallery/瑞禾口腔界面总览.html` 可查看各岗位界面，打开 `demo/offline/index.html` 可离线操作患者端。项目中的患者和就诊资料均为虚构示例。
